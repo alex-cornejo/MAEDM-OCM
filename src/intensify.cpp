@@ -182,7 +182,7 @@ void Individual::local_search(int neighborCov) {
 }
 
 // returns number of local search executions
-int Individual::intensify(const string& perturbationType, double ils_time, int neighborCov,
+int Individual::intensify(const string& perturbationType, double intensTime, int neighborCov,
                           int swaps, bool reqll, const vector<int>& perturbations) {
     // cout << "Inicia ILS en " << cost << endl;
     // Time structures
@@ -206,7 +206,7 @@ int Individual::intensify(const string& perturbationType, double ils_time, int n
 
     /*Loop principal*/
     int lsIt = 1;
-    while ((stop < ils_time) && (!finished)) {
+    while ((stop < intensTime) && (!finished)) {
         int selected = perturbations[random() % perturbations.size()];
         if (selected == 0) {
             for (int i = 0; i < swaps; i++) {

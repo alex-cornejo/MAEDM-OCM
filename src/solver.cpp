@@ -87,9 +87,10 @@ int main(int argc, char* argv[]) {
     Individual::problemll = pll;
     Individual::instance = inst;
 
-    double ils_time, pc;
     const double initialDiversityFactor = input.getInitialDiversityFactor();
     auto& algorithmConf = input.getAlgorithmConf();
+    double intensTime = algorithmConf.intensTime;
+    double pc;
     int f1Time;
     const int swaps = 6;
     const int N = 36;
@@ -101,7 +102,7 @@ int main(int argc, char* argv[]) {
         algorithmConf.maTime = 0.0;
 
     } else {
-        ils_time = 0.05;
+        intensTime = 0.05;
         pc = 0.85;
         f1Time = timeLimit * algorithmConf.maTime; // running time for phase 1
         Individual::initialization = "Random";
@@ -112,8 +113,8 @@ int main(int argc, char* argv[]) {
     double cTime = (double) (currentTime.tv_sec) + (double) (currentTime.tv_usec) / 1.0e6;
 
     if (algorithmConf.containsMA()) {
-        MA ma(N, pc, "cx", "SWM", initialDiversityFactor, ils_time, f1Time, "out.txt", neighborCov,
-              swaps, reqLongLong, result);
+        MA ma(N, pc, "cx", "SWM", initialDiversityFactor, intensTime, f1Time, "out.txt",
+              neighborCov, swaps, reqLongLong, result);
         ma.run();
 
         // record running time of MA

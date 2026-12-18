@@ -18,6 +18,7 @@ struct AlgorithmConf {
     double maTime = 0;
     double ilsTime = 0;
     int ilsRestarts = 0;
+    double intensTime = 0.05;
     AlgorithmConf() = default; // Add default constructor
     bool isValid() const { return std::abs(maTime + ilsTime - 1.0) < epsilon; }
     bool containsMA() const { return maTime > epsilon; }
@@ -129,6 +130,7 @@ class Input {
             algorithmConf.ilsTime = algorithmJson["ilsTime"].get<double>();
             algorithmConf.maTime = algorithmJson["maTime"].get<double>();
             algorithmConf.ilsRestarts = algorithmJson["ilsRestarts"].get<int>();
+            algorithmConf.intensTime = algorithmJson["intensTime"].get<double>();
 
             if (not algorithmConf.isValid()) {
                 throw std::invalid_argument("Total runtime of algorithms must be 1.0!");
