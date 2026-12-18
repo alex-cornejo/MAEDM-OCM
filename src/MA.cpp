@@ -24,7 +24,7 @@ using namespace std;
 extern volatile bool finished;
 
 MA::MA(int N_, double pc_, const string& crossType_, const string& perturbationType_,
-       double initialDiversityFactor_, double ils_time_, double finalTime_,
+       double initialDiversityFactor_, double intensTime_, double finalTime_,
        const string& outputFile_, int neighborCov_, int swaps_, bool reqLongLong_, Result& result_)
     : result(result_) {
     N = N_;
@@ -32,7 +32,7 @@ MA::MA(int N_, double pc_, const string& crossType_, const string& perturbationT
     crossType = crossType_;
     perturbationType = perturbationType_;
     initialDiversityFactor = initialDiversityFactor_;
-    ils_time = ils_time_;
+    intensTime = intensTime_;
     finalTime = finalTime_;
     outputFile = outputFile_;
     struct timeval currentTime;
@@ -53,7 +53,7 @@ void MA::initPopulation() {
     for (int i = 0; i < N; i++) {
         Individual* ei = new Individual();
         ei->initialize_heuristic();
-        lsCallsCount += ei->intensify(perturbationType, ils_time, neighborCov, swaps, reqLongLong,
+        lsCallsCount += ei->intensify(perturbationType, intensTime, neighborCov, swaps, reqLongLong,
                                       result.getInput().getPerturbations());
         population.push_back(ei);
         if (bestGlobal == nullptr || ei->getCost() < bestGlobal->getCost()) {
@@ -98,7 +98,7 @@ void MA::intensify() {
     for (int i = 0; i < offspring.size(); i++) {
         if (finished)
             return;
-        lsCallsCount += offspring[i]->intensify(perturbationType, ils_time, neighborCov, swaps,
+        lsCallsCount += offspring[i]->intensify(perturbationType, intensTime, neighborCov, swaps,
                                                 reqLongLong, result.getInput().getPerturbations());
     }
 }
