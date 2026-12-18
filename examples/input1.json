@@ -13,6 +13,7 @@
     "algorithmConf": {
         "maTime": 0.8,
         "ilsTime": 0.2,
-        "ilsRestarts": 0
+        "ilsRestarts": 0,
+        "intensTime": 0.05
     }
 }

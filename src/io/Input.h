@@ -18,7 +18,7 @@ struct AlgorithmConf {
     double maTime = 0;
     double ilsTime = 0;
     int ilsRestarts = 0;
-    double intensTime = 0.05;
+    double intensTime = 0;
     AlgorithmConf() = default; // Add default constructor
     bool isValid() const { return std::abs(maTime + ilsTime - 1.0) < epsilon; }
     bool containsMA() const { return maTime > epsilon; }
