@@ -102,7 +102,6 @@ int main(int argc, char* argv[]) {
         algorithmConf.maTime = 0.0;
 
     } else {
-        intensTime = 0.05;
         pc = 0.85;
         f1Time = timeLimit * algorithmConf.maTime; // running time for phase 1
         Individual::initialization = "Random";
