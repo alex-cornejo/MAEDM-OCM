@@ -69,6 +69,7 @@ Once the program is executed, the output json file will be created in the path d
 | `redNumNodesB`           | (int) Number of nodes in the second layer of the processed reduced graph.                                      |
 | `msTimeSeconds`          | (double) Time spent in the MA (seconds).                                                                       |
 | `ilsTimeSeconds`         | (double) Time spent in the ILS (seconds).                                                                      |
+| `hostname`               | (string) The hostname of the machine where the execution was performed.                                        |
 
 Notes: 
 - Trace records of expected diversity `ediversity` are only available for `BNP` replacement strategy.
