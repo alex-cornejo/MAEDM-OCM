@@ -22,6 +22,7 @@ using namespace std;
 #include <iostream>
 #include <sys/resource.h>
 #include <sys/time.h>
+#include <unistd.h>
 
 bool volatile finished = false;
 
@@ -189,6 +190,11 @@ int main(int argc, char* argv[]) {
     }
 
     result.setIsBig(isBig);
+    // set hostname
+    char hostname[256];
+    gethostname(hostname, sizeof(hostname));
+    std::string nodo(hostname);
+    result.setHostname(nodo);
     result.write(); // write json with results
     return 0;
 }

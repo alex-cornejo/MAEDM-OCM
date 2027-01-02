@@ -23,6 +23,7 @@ class Result {
     int redNumNodesB;       // number of nodes in the reduced graph (set B)
     double maTimeSeconds;   // time (seconds) spent in the MA
     double ilsTimeSeconds;  // time (seconds) spent in the ILS
+    std::string hostname;   // hostname of the machine where the experiment is run
 
     struct TraceEntry {
         long long fitness;
@@ -66,6 +67,7 @@ class Result {
     void setRedNumNodesB(int redNumNodesB_) { redNumNodesB = redNumNodesB_; }
     void setMATimeSeconds(double maTimeSeconds_) { maTimeSeconds = maTimeSeconds_; }
     void setILSTimeSeconds(double ilsTimeSeconds_) { ilsTimeSeconds = ilsTimeSeconds_; }
+    void setHostname(const std::string& hostname_) { hostname = hostname_; }
 
     nlohmann::json toJson() const {
         nlohmann::json bodyJson;
@@ -84,6 +86,7 @@ class Result {
         bodyJson["redNumNodesB"] = redNumNodesB;
         bodyJson["maTimeSeconds"] = maTimeSeconds;
         bodyJson["ilsTimeSeconds"] = ilsTimeSeconds;
+        bodyJson["hostname"] = hostname;
         return bodyJson;
     }
 
